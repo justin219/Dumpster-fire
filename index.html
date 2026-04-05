@@ -860,7 +860,7 @@ function renderLeaderboard() {
 // ─── ADMIN ───────────────────────────────────────────────────
 window.fetchNextRace = async function() {
   try {
-    const r = await fetch('https://ergast.com/api/f1/current/next.json');
+    const r = await fetch('https://api.jolpi.ca/ergast/f1/current/next.json');
     const d = await r.json();
     const race = d.MRData.RaceTable.Races[0];
     if (race) {
@@ -910,7 +910,7 @@ window.fetchResults = async function() {
   btn.textContent = 'Fetching...';
   setStatus('results-fetch-status','Contacting Ergast API...','');
   try {
-    const r = await fetch('https://ergast.com/api/f1/current/last/results.json');
+    const r = await fetch('https://api.jolpi.ca/ergast/f1/current/last/results.json');
     const d = await r.json();
     const race = d.MRData.RaceTable.Races[0];
     if (!race) throw new Error('No results yet');
